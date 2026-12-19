@@ -1,0 +1,633 @@
+{
+  "clauses": [
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "object",
+      "literals": [],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "(root)",
+      "present": 12,
+      "types": {
+        "object": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": null
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "Asked for the legacy dashboard; documented the deprecation.",
+          1
+        ],
+        [
+          "Auth token refresh loop after password rotation; patched.",
+          1
+        ],
+        [
+          "Customer reports the export button 500s on large reports.",
+          1
+        ],
+        [
+          "Password reset emails landed in spam; SPF record updated.",
+          1
+        ],
+        [
+          "Walked the user through the CSV import filter.",
+          1
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 2,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/agent_notes",
+      "present": 12,
+      "types": {
+        "null": 5,
+        "string": 7
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": null
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "chat",
+          4
+        ],
+        [
+          "email",
+          4
+        ],
+        [
+          "phone",
+          4
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/channel",
+      "present": 12,
+      "types": {
+        "string": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "scalar",
+      "literals": [
+        [
+          "1762348800",
+          1
+        ],
+        [
+          "1762348801",
+          1
+        ],
+        [
+          "1762348802",
+          1
+        ],
+        [
+          "1762348803",
+          1
+        ],
+        [
+          "1762348804",
+          1
+        ],
+        [
+          "1762348805",
+          1
+        ],
+        [
+          "1762348806",
+          1
+        ],
+        [
+          "1762348807",
+          1
+        ],
+        [
+          "1762348808",
+          1
+        ],
+        [
+          "1762348809",
+          1
+        ],
+        [
+          "1762348810",
+          1
+        ],
+        [
+          "1762348811",
+          1
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": {
+        "floats": 0,
+        "ints": 12,
+        "max": 1762348811,
+        "max_decimals": 0,
+        "min": 1762348800
+      },
+      "occurrences": 12,
+      "path": "/created_at",
+      "present": 12,
+      "types": {
+        "number": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "object",
+      "literals": [],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/customer",
+      "present": 12,
+      "types": {
+        "object": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": "email"
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "amara@example.com",
+          1
+        ],
+        [
+          "dana@example.com",
+          1
+        ],
+        [
+          "jonas@example.com",
+          1
+        ],
+        [
+          "noah@example.com",
+          1
+        ],
+        [
+          "sara@example.com",
+          1
+        ],
+        [
+          "wei@example.com",
+          1
+        ],
+        [
+          "yuki@example.com",
+          1
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/customer/email",
+      "present": 12,
+      "types": {
+        "null": 5,
+        "string": 7
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": null
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "customer1",
+          1
+        ],
+        [
+          "customer10",
+          1
+        ],
+        [
+          "customer11",
+          1
+        ],
+        [
+          "customer12",
+          1
+        ],
+        [
+          "customer2",
+          1
+        ],
+        [
+          "customer3",
+          1
+        ],
+        [
+          "customer4",
+          1
+        ],
+        [
+          "customer5",
+          1
+        ],
+        [
+          "customer6",
+          1
+        ],
+        [
+          "customer7",
+          1
+        ],
+        [
+          "customer8",
+          1
+        ],
+        [
+          "customer9",
+          1
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/customer/name",
+      "present": 12,
+      "types": {
+        "string": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": null
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "customer is furious",
+          1
+        ],
+        [
+          "no response after 48h",
+          1
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 2,
+      "path": "/escalation_reason",
+      "present": 2,
+      "types": {
+        "string": 2
+      }
+    },
+    {
+      "array_len": {
+        "count": 12,
+        "max": 5,
+        "min": 1
+      },
+      "format": null,
+      "kind": "array",
+      "literals": [],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/items",
+      "present": 12,
+      "types": {
+        "array": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "object",
+      "literals": [],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 18,
+      "path": "/items/*",
+      "present": 12,
+      "types": {
+        "object": 18
+      }
+    },
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "scalar",
+      "literals": [
+        [
+          "1",
+          6
+        ],
+        [
+          "2",
+          1
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": {
+        "floats": 11,
+        "ints": 7,
+        "max": 3.5,
+        "max_decimals": 1,
+        "min": 1
+      },
+      "occurrences": 18,
+      "path": "/items/*/qty",
+      "present": 12,
+      "types": {
+        "number": 18
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": null
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "SKU-1001",
+          6
+        ],
+        [
+          "SKU-1002",
+          4
+        ],
+        [
+          "SKU-1003",
+          5
+        ],
+        [
+          "SKU-1004",
+          3
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 18,
+      "path": "/items/*/sku",
+      "present": 12,
+      "types": {
+        "string": 18
+      }
+    },
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "scalar",
+      "literals": [],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": {
+        "floats": 18,
+        "ints": 0,
+        "max": 99.0,
+        "max_decimals": 2,
+        "min": 4.25
+      },
+      "occurrences": 18,
+      "path": "/items/*/unit_price",
+      "present": 12,
+      "types": {
+        "number": 18
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": null
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "medium",
+          12
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/priority",
+      "present": 12,
+      "types": {
+        "string": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "scalar",
+      "literals": [
+        [
+          "1",
+          3
+        ],
+        [
+          "2",
+          3
+        ],
+        [
+          "3",
+          2
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": {
+        "floats": 0,
+        "ints": 8,
+        "max": 3,
+        "max_decimals": 0,
+        "min": 1
+      },
+      "occurrences": 8,
+      "path": "/resolution_code",
+      "present": 8,
+      "types": {
+        "number": 8
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": null
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "escalated",
+          1
+        ],
+        [
+          "open",
+          3
+        ],
+        [
+          "pending",
+          4
+        ],
+        [
+          "resolved",
+          4
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/status",
+      "present": 12,
+      "types": {
+        "string": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": {
+        "fraction": 1.0,
+        "name": "uuid"
+      },
+      "kind": "scalar",
+      "literals": [
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43001",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43002",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43003",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43004",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43005",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43006",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43007",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43008",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43009",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43010",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43011",
+          1
+        ],
+        [
+          "6ba7b810-9dad-11d1-80b4-00c04fd43012",
+          1
+        ]
+      ],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": null,
+      "occurrences": 12,
+      "path": "/ticket_id",
+      "present": 12,
+      "types": {
+        "string": 12
+      }
+    },
+    {
+      "array_len": null,
+      "format": null,
+      "kind": "scalar",
+      "literals": [],
+      "literals_censored": false,
+      "masked_credentials": 0,
+      "numeric": {
+        "floats": 12,
+        "ints": 0,
+        "max": 1299.99,
+        "max_decimals": 2,
+        "min": 8.5
+      },
+      "occurrences": 12,
+      "path": "/total",
+      "present": 12,
+      "types": {
+        "number": 12
+      }
+    }
+  ],
+  "corpus": {
+    "bytes": 4761,
+    "docs": 12,
+    "file": "tickets.new.jsonl",
+    "malformed": 1,
+    "malformed_lines": [
+      {
+        "line": 13,
+        "reason": "Unterminated string starting at: line 1 column 65 (char 64)"
+      }
+    ],
+    "sha256": "be8acfdcc48fd7c6064eab87cf57267177706c7edf47eb7c03048b904127f730"
+  },
+  "driftproof": 1,
+  "label": "tickets@extraction-v2.0",
+  "version": "1.0.0"
+}

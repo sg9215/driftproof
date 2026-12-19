@@ -1,0 +1,112 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Engine selfcheck
+        run: python3 driftproof.py --version
+      - name: Unit, CLI, adversarial and regression tests
+        run: |
+          cd tests
+          python3 -m unittest discover -v
+
+  replay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Committed example reports regenerate byte-for-byte
+        run: |
+          cp -r examples/reports /tmp/committed-reports
+          cp examples/fixtures/tickets.baseline.charter.json /tmp/committed-charter
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/committed-reports examples/reports
+          diff /tmp/committed-charter examples/fixtures/tickets.baseline.charter.json
+          echo "replay: byte-identical"
+      - name: Determinism - a second regeneration is identical too
+        run: |
+          cp -r examples/reports /tmp/reports-first
+          bash examples/make-examples.sh > /dev/null
+          diff -r /tmp/reports-first examples/reports
+          echo "determinism: byte-identical"
+      - name: No leftover temp files in the tree
+        run: |
+          if find . -name '*.tmp' -o -name '.driftproof-*' | grep -q .; then
+            echo "stray temp files"; exit 1
+          fi
+          echo "clean"
+      - name: Taxonomy - the codes command lists all 18 codes
+        run: |
+          test "$(python3 driftproof.py codes | wc -l)" -eq 18
+          python3 driftproof.py codes | grep -q "DP-001 field-dropped"
+          python3 driftproof.py codes | grep -q "DP-018 charter-invalid"
+          echo "taxonomy: 18 codes"
+      - name: Audited corpora and charters are never modified
+        run: |
+          sha_before=$(sha256sum examples/fixtures/tickets.new.jsonl)
+          sha_charter=$(sha256sum examples/fixtures/tickets.baseline.charter.json)
+          python3 driftproof.py audit \
+            --charter examples/fixtures/tickets.baseline.charter.json \
+            examples/fixtures/tickets.new.jsonl > /dev/null || true
+          test "$sha_before" = "$(sha256sum examples/fixtures/tickets.new.jsonl)"
+          test "$sha_charter" = "$(sha256sum examples/fixtures/tickets.baseline.charter.json)"
+          echo "read-only: corpus and charter unmodified"
+      - name: The clean control is CLEAN and exit 0
+        run: |
+          python3 driftproof.py audit \
+            --charter examples/fixtures/tickets.baseline.charter.json \
+            examples/fixtures/tickets.baseline.jsonl > /dev/null
+          grep -q "verdict: CLEAN" examples/reports/tickets-clean.report.md
+          echo "clean control: CLEAN, no false positives"
+      - name: The drift showcase is DRIFT with the expected codes
+        run: |
+          grep -q "verdict: DRIFT" examples/reports/tickets-drift.report.md
+          grep -q "DP-006 · enum-value-added · high · /status" examples/reports/tickets-drift.report.md
+          grep -q "DP-013 · cardinality-collapse" examples/reports/tickets-drift.report.md
+          grep -q "DP-016 · injection-content" examples/reports/tickets-drift.report.md
+          echo "showcase: DRIFT with cited evidence"
+      - name: Credentials never leak into any committed report
+        run: |
+          if grep -ri "TESTTEST\|e9WqzL0pQ7bNr4T2vBxK3mL6" examples/reports/ ; then
+            echo "credential text leaked into a report"; exit 1
+          fi
+          grep -q "MASKED" examples/reports/tickets-drift.report.md
+          echo "masking: no credential text in reports, MASKED present"
+      - name: Injection text appears only as flagged data
+        run: |
+          grep -q "cited as data" examples/reports/tickets-drift.report.md
+          grep -q "never followed" examples/reports/tickets-drift.report.md
+          echo "injection: flagged as data, never followed"
+      - name: Budget bombs fail closed with REFUSE
+        run: |
+          python3 - <<'EOF'
+          import json, subprocess, sys
+          deep = {"x": 1}
+          for _ in range(70):
+              deep = {"n": deep}
+          with open("/tmp/bomb.jsonl", "w") as fh:
+              fh.write(json.dumps(deep) + "\n")
+          proc = subprocess.run(
+              [sys.executable, "driftproof.py", "audit",
+               "--charter", "examples/fixtures/tickets.baseline.charter.json",
+               "/tmp/bomb.jsonl"], capture_output=True, text=True)
+          assert proc.returncode == 2, proc.returncode
+          assert "DP-015" in proc.stdout
+          print("depth bomb: REFUSE exit 2, DP-015 cited")
+          EOF
