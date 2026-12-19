@@ -1,0 +1,28 @@
+{
+  "charter": {
+    "docs": 12,
+    "label": "tickets@extraction-v1.2",
+    "sha256": "9127bd2947cb330eacecee6d5c2d2014c6e11f617978427aaa0d0294a5d1844a"
+  },
+  "corpus": {
+    "bytes": 4931,
+    "docs": 12,
+    "file": "tickets.baseline.jsonl",
+    "malformed": 0,
+    "sha256": "9127bd2947cb330eacecee6d5c2d2014c6e11f617978427aaa0d0294a5d1844a"
+  },
+  "engine": "driftproof 1.0.0",
+  "findings": [],
+  "score": 0,
+  "stats": {
+    "corpus_bytes": 4931,
+    "corpus_malformed": 0,
+    "docs_charter": 12,
+    "docs_new": 12,
+    "paths_added": 0,
+    "paths_charter": 17,
+    "paths_dropped": 0,
+    "paths_shared": 17
+  },
+  "verdict": "CLEAN"
+}
